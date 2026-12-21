@@ -110,9 +110,215 @@ td small{margin-left:35px;font-size:13px}
 @media(max-width:850px){html{scroll-padding-top:94px}.wrap{padding-inline:20px}.top .wrap{min-height:62px}.brand{font-size:16px;gap:8px}.brand::before{width:33px;height:33px;font-size:19px}.back{font-size:13px;border:none;padding:6px 0}.hero{padding-block:38px 30px}.hero .wrap{grid-template-columns:1fr;gap:27px}.hero h1{font-size:clamp(2.45rem,9.3vw,3.7rem)}.hero p{font-size:18px;margin-top:17px}.hero .date{font-size:14px;margin-top:19px}.hero-actions{margin-top:22px}.hero aside{padding:20px 21px;border-radius:19px}.hero aside strong{font-size:19px;margin-bottom:15px}.hero-stat{padding:13px 0}.hero-stat b{font-size:36px}.hero-stat .name{font-size:16px}.hero-stat .desc{font-size:13px}.nav .wrap{flex-wrap:nowrap;overflow:auto;scrollbar-width:thin;padding-block:9px;gap:5px}.nav a{font-size:15px;padding:9px 12px}.section{padding-block:31px}.section h2{font-size:clamp(1.75rem,6vw,2.25rem)}.intro{font-size:17px;margin-bottom:17px}.grid3,.grid2,.calc,.quick-cost{grid-template-columns:1fr}.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 13px;min-height:0;padding:22px 20px}.plan h3,.plan ul{grid-column:1/-1}.plan h3{font-size:21px}.plan .price{font-size:34px;align-self:center;margin:12px 0}.plan .credits{font-size:36px;align-self:center;border-top:0;padding-top:0;margin-top:8px}.plan .credit-note{grid-column:2;margin-top:-5px}.plan ul{margin-top:13px;gap:6px;font-size:16px}.cost-card{padding:19px}.filter{padding:14px;gap:10px}.filter .control{min-width:140px}.filter .btn{width:100%}.tablebox.tools{box-shadow:none}.tools tr{border-radius:18px;padding:16px 18px;box-shadow:0 5px 15px #1937470a;margin-bottom:15px;background:#fff!important}.tools td{padding:11px 0}.tools td:first-child{padding-top:0}.tools td:first-child strong{font-size:19px}.tools td:nth-child(2){display:flex;align-items:center;justify-content:space-between;gap:10px}.tools td:nth-child(2):before{margin:0}.tools td:before{color:#315f72;font-size:14px}.tools td:nth-child(5){background:#edf7f1;padding:13px;border-radius:12px;margin-top:8px;border:0}.tools td:last-child{padding-bottom:0}.note{font-size:16px;padding:16px}.result{padding:23px}.result .big{font-size:clamp(36px,10vw,53px)}.card{padding:20px}.checklist label{padding:15px}.toplink{padding:10px 14px}.footer{padding-bottom:72px}}
 @media(max-width:390px){.wrap{padding-inline:15px}.brand{font-size:14px}.back{font-size:12px}.hero h1{font-size:2.35rem}.hero-stat b{font-size:31px}.plan .price{font-size:30px}.plan .credits{font-size:32px}.filter .control{min-width:100%}.cost-row{grid-template-columns:75px minmax(0,1fr) 50px}.hero-actions .btn{font-size:15px;padding:10px 12px}}
 @media print{.hero-actions,.nav,.top,.toplink{display:none!important}.hero{background:#fff!important;color:#142941!important}.hero h1 span,.hero p,.hero .date,.hero .eyebrow{color:#142941!important}.plan.plus{background:white}.section{padding-block:20px}.quick-cost,.card{break-inside:avoid}.result .detail strong{color:#142941}.result .status{background:#eee}}
-</style></head><body id="top"><a class="skip" href="#main">본문 바로가기</a><header class="top"><div class="wrap"><a class="brand" href="./">유쌤클래스 · AI 학습실</a><a class="back" href="./">← 실무 학습 가이드</a></div></header>
+
+/* Device-specific responsive layout: phones < 600px; tablets 600–1199px; desktops >= 1200px. */
+*,*::before,*::after{box-sizing:border-box}
+html{max-width:100%;scroll-padding-top:85px}
+body{min-width:0}
+.wrap,main,section,article,.card,.grid2,.grid3,.calc,.result,.inputs,.quick-cost,.tablebox{min-width:0}
+input,select,button{max-width:100%}
+.mobile-jump{display:none}
+.nav-links{display:contents}
+.nav .wrap{justify-content:flex-start}
+.hero .date{line-height:1.55}
+.hero-stat>div{min-width:0}
+.hero-stat b{flex-shrink:0}
+.plan h3,.plan ul,.plan .price,.plan .credits{min-width:0}
+.plan .price,.plan .credits{white-space:nowrap}
+.price small{white-space:nowrap}
+.pair>*{min-width:0}
+.control{min-width:0}
+.sources a,.checklist span,.result .detail span{min-width:0}
+.tablebox:not(.tools){max-width:100%}
+.tablebox:not(.tools) table{min-width:0}
+.compact-table th{white-space:normal}
+#calculator .result .detail strong{flex-shrink:0}
+@media screen and (min-width:1200px){
+  .wrap{padding-inline:clamp(30px,3.1vw,48px)}
+  .hero .wrap{grid-template-columns:1.22fr .78fr;gap:clamp(30px,4vw,64px)}
+  .hero h1{font-size:clamp(3.3rem,5.2vw,4.75rem)}
+  .grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tools table{table-layout:fixed;width:100%}
+  .tablebox.tools td:nth-child(n){min-width:0;overflow-wrap:anywhere}
+  .tablebox.tools th{white-space:normal}
+  .tablebox.tools td:nth-child(1){width:17%}
+  .tablebox.tools td:nth-child(2){width:10%}
+  .tablebox.tools td:nth-child(3){width:21%}
+  .tablebox.tools td:nth-child(4),.tablebox.tools td:nth-child(5){width:22%}
+  .tablebox.tools td:nth-child(6){width:8%}
+  .filter{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;align-items:end}
+  .plan .credits{font-size:clamp(36px,3.4vw,49px)}
+}
+@media screen and (min-width:600px) and (max-width:1199px){
+  .wrap{padding-inline:clamp(20px,3.2vw,36px)}
+  .section{padding-block:38px}
+  .hero{padding-block:43px 36px}
+  .hero .wrap{grid-template-columns:1fr;gap:26px}
+  .hero h1{font-size:clamp(3rem,6.7vw,4.25rem)}
+  .hero aside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;padding:22px 21px}
+  .hero aside>strong{grid-column:1/-1;margin-bottom:0}
+  .hero-stat{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;padding:7px 12px 4px;border-top:0;border-left:1px solid #ffffff29;min-width:0}
+  .hero-stat:first-of-type{border-left:none;padding:7px 4px 4px}
+  .hero-stat:last-child{padding-bottom:4px}
+  .hero-stat b{text-align:left;font-size:clamp(28px,4.2vw,43px)}
+  .hero-stat b small{font-size:12px}
+  .hero-stat .desc{font-size:13px}
+  .nav .wrap{display:flex;flex-wrap:wrap;gap:4px 7px;overflow:visible;justify-content:center;padding-block:9px}
+  .nav a{font-size:15px;padding:9px 9px;min-height:42px;display:inline-flex;align-items:center}
+  .grid3{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+  .grid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .plan{display:flex;min-height:0;padding:22px 16px;gap:0}
+  .plan h3{font-size:clamp(16px,2.1vw,21px)}
+  .plan .price{font-size:clamp(24px,3.2vw,38px);margin:14px 0 17px;align-self:auto}
+  .plan .price small{font-size:13px}
+  .plan .credits{font-size:clamp(24px,3.6vw,40px);margin:0;padding-top:15px;align-self:auto;border-top:1px solid #dbe5e8}
+  .plan .credit-note{font-size:14px;margin-top:5px}
+  .plan ul{font-size:15px;margin-top:18px;gap:7px}
+  .plan li{padding-left:18px}
+  .statbox{padding:18px}
+  .statbox b{font-size:31px}
+  .statbox h3{font-size:18px}
+  .statbox p{font-size:16px}
+  .quick-cost{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .cost-card{padding:19px 15px}
+  .cost-row{grid-template-columns:72px minmax(0,1fr) 50px;gap:7px}
+  .filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+  .filter .btn{width:100%}
+  .filter .control{min-width:0}
+  .calc{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+  .calc .card,.result{padding:20px}
+  .calc .pair{grid-template-columns:minmax(0,1fr)}
+  .result .big{font-size:clamp(29px,4.4vw,47px)}
+  .result .detail{font-size:15px}
+  .checklist,.sources{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tablebox:not(.tools) table{min-width:0;table-layout:auto}
+  .compact-table td,.compact-table th{padding:12px 9px;font-size:15px;overflow-wrap:anywhere}
+}
+@media screen and (min-width:600px) and (max-width:730px){
+  .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #plans .plan.pro{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px 12px}
+  #plans .plan.pro h3,#plans .plan.pro ul{grid-column:1/-1}
+  #plans .plan.pro .price,#plans .plan.pro .credits{align-self:center;border:0;margin:8px 0;padding:0}
+  #plans .plan.pro .credit-note{grid-column:2}
+  #quota .grid3 .statbox:last-child{grid-column:1/-1}
+  .calc{grid-template-columns:1fr}
+  .calc .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero aside{gap:8px;padding:18px 14px}
+  .hero-stat{padding-inline:8px}
+}
+@media screen and (max-width:1199px){
+  /* Turn dense six-column comparison table into readable cards. */
+  .tablebox.tools{overflow:visible;border:0;background:none;box-shadow:none}
+  .tools table,.tools tbody{display:block;width:100%;min-width:0}
+  .tools table{table-layout:auto}
+  .tools tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+  .tools thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+  .tools tr{display:flex;flex-direction:column;min-width:0;width:100%;background:#fff!important;border:1px solid var(--line);border-radius:18px;margin:0;padding:17px;box-shadow:0 4px 15px #19374709}
+  .tablebox.tools td:nth-child(n){display:block;width:100%;min-width:0;max-width:100%;padding:11px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;font-size:16px}
+  .tools td::before{content:attr(data-label);display:block;font-size:13px;font-weight:750;color:#315f72;margin-bottom:5px}
+  .tablebox.tools td:first-child{padding-top:0}
+  .tools td:first-child::before{display:none}
+  .tools td:first-child strong{font-size:19px}
+  .tablebox.tools td:nth-child(2){display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .tools td:nth-child(2)::before{margin:0}
+  .tablebox.tools td:nth-child(5){background:#edf7f1;padding:13px;border:0;border-radius:12px;margin-top:8px}
+  .tablebox.tools td:last-child{padding-bottom:0;margin-top:auto;border-bottom:0}
+  .tools td:last-child::before{display:none}
+  .tools td:last-child a{display:inline-flex;min-height:44px;align-items:center}
+  .tools td small{margin-left:35px}
+  .tools tr[hidden]{display:none!important}
+}
+@media screen and (max-width:599px){
+  html{scroll-padding-top:75px}
+  body{font-size:17px;line-height:1.7}
+  .wrap{padding-inline:clamp(13px,4vw,22px)}
+  .top .wrap{min-height:60px;gap:8px}
+  .brand{font-size:15px;gap:8px;line-height:1.3;min-width:0}
+  .brand::before{flex-shrink:0;width:32px;height:32px}
+  .back{font-size:12px;white-space:nowrap;flex-shrink:0}
+  .hero{padding-block:33px 28px}
+  .hero .wrap{gap:23px}
+  .hero h1{font-size:clamp(2.05rem,9vw,3.15rem)}
+  .hero p{font-size:17px;margin-top:16px;margin-bottom:0}
+  .hero .date{font-size:13px}
+  .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .hero-actions .btn{font-size:14px;padding:11px 7px;min-height:48px;white-space:normal;text-align:center}
+  .hero aside{padding:17px 18px}
+  .hero-stat{gap:10px}
+  .hero-stat b{font-size:clamp(29px,8vw,37px)}
+  .hero-stat .desc{font-size:13px}
+  .nav .wrap{padding-block:8px;overflow:visible}
+  .nav-links{display:none}
+  .mobile-jump{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;width:100%;min-width:0}
+  .mobile-jump label{font-size:14px;font-weight:800;white-space:nowrap;color:#295569}
+  .mobile-jump select{padding:8px 12px;min-height:44px;font-size:16px;border-color:#b8d3ce;background:#f2f8f4}
+  .section{padding-block:28px;scroll-margin-top:0}
+  .section h2{font-size:clamp(1.55rem,6.4vw,2rem);line-height:1.33;margin-bottom:13px}
+  .intro{font-size:16px;line-height:1.65;margin-bottom:17px}
+  .grid3,.grid2,.quick-cost,.calc,.checklist,.sources{grid-template-columns:1fr;gap:13px}
+  .card,.cost-card{padding:19px 17px}
+  .plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px 10px;padding:20px 17px}
+  .plan h3,.plan ul{grid-column:1/-1}
+  .plan h3{font-size:20px}
+  .plan .price{font-size:clamp(28px,8vw,36px);margin:10px 0;align-self:center}
+  .plan .price small{font-size:13px}
+  .plan .credits{font-size:clamp(27px,8vw,38px);margin:10px 0 0;padding:0;border-top:0;align-self:center}
+  .plan .credit-note{grid-column:2;font-size:14px}
+  .plan ul{font-size:16px;margin-top:14px}
+  .filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:13px;gap:10px;align-items:end}
+  .filter .control{min-width:0}
+  .filter .control:first-child,.filter .btn{grid-column:1/-1}
+  .filter label{font-size:14px}
+  .filter input,.filter select{font-size:16px;padding:10px 9px}
+  .tools tbody{grid-template-columns:1fr;gap:13px}
+  .tools tr{padding:17px}
+  .tablebox.tools td:nth-child(n){font-size:16px}
+  .tools td:first-child strong{font-size:19px}
+  .cost-row{grid-template-columns:75px minmax(0,1fr) 50px}
+  .note{padding:15px 16px;font-size:16px}
+  .note strong{font-size:17px}
+  .statbox b{font-size:34px}
+  .calc .pair{grid-template-columns:1fr}
+  .calc .inputs{gap:15px}
+  .calc .control label{font-size:15px}
+  .calc input,.calc select{font-size:16px;min-height:48px}
+  .result{padding:22px 19px}
+  .result .big{font-size:clamp(31px,9vw,49px)}
+  .result .detail{font-size:15px}
+  .result .detail div{gap:10px}
+  .result .detail strong{white-space:normal;text-align:right}
+  .checklist label{min-height:52px;padding:14px}
+  .checklist input{width:24px;min-height:24px}
+  .sources a{min-height:48px}
+  .compact-table{overflow:visible;background:transparent;box-shadow:none;border:0}
+  .compact-table table,.compact-table tbody{display:block;min-width:0!important;width:100%}
+  .compact-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .compact-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;margin-bottom:9px;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:#fff!important}
+  .compact-table td{display:block;border:0;min-width:0;padding:7px 0;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+  .compact-table td:first-child{grid-column:1/-1;font-size:17px;font-weight:800;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:10px}
+  .compact-table td:not(:first-child)::before{content:attr(data-label);display:block;font-size:13px;color:#366076;font-weight:750;margin-bottom:3px}
+  .compact-table.two-cols tr{grid-template-columns:1fr 1fr;align-items:center}
+  .compact-table.two-cols td:first-child{grid-column:auto;border:0;padding:6px 0;font-size:15px;line-height:1.45}
+  .compact-table.two-cols td:last-child{text-align:right;font-weight:750;color:#0c6655}
+  .toplink{right:13px;bottom:max(13px,env(safe-area-inset-bottom));font-size:14px;min-height:44px}
+  .footer{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+  #sources .btn{display:flex;width:100%;margin-top:10px}
+}
+@media screen and (max-width:359px){
+  .brand{font-size:13px}.brand::before{width:28px;height:28px;font-size:18px}.back{font-size:11px}
+  .hero h1{font-size:2rem}.hero-stat b{font-size:28px}.hero-stat .name{font-size:15px}
+  .plan{display:block}.plan .credits{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .plan .credit-note{margin-top:3px}
+  .filter{grid-template-columns:1fr}.filter .control,.filter .btn{grid-column:1}
+  .compact-table:not(.two-cols) tr{grid-template-columns:1fr}
+  .compact-table:not(.two-cols) td:first-child{grid-column:auto}
+  .hero-actions{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media screen and (min-width:360px) and (max-width:599px){.plan .price small{display:block;margin-top:4px;line-height:1.2}.plan .price{white-space:normal}.plan .credits{letter-spacing:-.055em}}@media screen and (min-width:600px) and (max-width:899px){html{scroll-padding-top:115px}.plan .price small{display:block;margin-top:5px}}@media screen and (max-width:599px){.compact-table tr td{font-size:16px}.hero .date::before{flex:0 0 8px}}</style></head><body id="top"><a class="skip" href="#main">본문 바로가기</a><header class="top"><div class="wrap"><a class="brand" href="./">유쌤클래스 · AI 학습실</a><a class="back" href="./">← 실무 학습 가이드</a></div></header>
 <section class="hero"><div class="wrap"><div><div class="eyebrow">GENSPARK AI · 교육생용</div><h1>젠스파크 AI<br><span>크레딧 가이드</span></h1><p>무료와 유료의 차이를 알고, 크레딧이 필요한 작업과 절약할 수 있는 작업을 구분하세요.</p><div class="hero-actions"><a class="btn primary" href="#tools">도구별 비용 확인 ↓</a><a class="btn secondary" href="#calculator">크레딧 계산하기</a></div><div class="date">공식 자료 확인 기준: 2026년 12월 21일</div></div><aside aria-label="요금제별 기본 크레딧"><strong>기본 크레딧 제공량</strong><div class="hero-stat"><div><span class="name">Free</span><span class="desc">일일 제공 · 이월 불가</span></div><b>100<small>크레딧 / 일</small></b></div><div class="hero-stat"><div><span class="name">Plus</span><span class="desc">Standard 주간 할당량 포함</span></div><b>10,000<small>기본 크레딧 / 월</small></b></div><div class="hero-stat"><div><span class="name">Pro</span><span class="desc">Plus 대비 주간 할당량 10배</span></div><b>125,000<small>기본 크레딧 / 월</small></b></div></aside></div></section>
-<nav class="nav" aria-label="페이지 메뉴"><div class="wrap"><a href="#plans">요금제</a><a href="#tools">도구별 비교</a><a href="#free">무료 사용 범위</a><a href="#quota">유료 혜택</a><a href="#calculator">계산기</a><a href="#tips">절약 방법</a><a href="#sources">공식 출처</a></div></nav>
+<nav class="nav" aria-label="페이지 메뉴"><div class="wrap"><div class="nav-links"><a href="#plans">요금제</a><a href="#tools">도구별 비교</a><a href="#free">무료 사용 범위</a><a href="#quota">유료 혜택</a><a href="#calculator">계산기</a><a href="#tips">절약 방법</a><a href="#sources">공식 출처</a></div><div class="mobile-jump"><label for="sectionJump">페이지 이동</label><select id="sectionJump" aria-label="페이지 이동"><option value="#plans">요금제</option><option value="#tools">도구별 비교</option><option value="#free">무료 사용 범위</option><option value="#quota">유료 혜택</option><option value="#calculator">계산기</option><option value="#tips">절약 방법</option><option value="#sources">공식 출처</option></select></div></div></nav>
 <main id="main" class="wrap">
 <section class="section" id="plans"><h2>요금제 한눈에 비교</h2><p class="intro">기본 개인 요금제 · USD 기준. 실제 결제 환율, 세금, 프로모션은 계정에서 확인하세요.</p>
 <div class="grid3">
@@ -125,19 +331,19 @@ td small{margin-left:35px;font-size:13px}
 <div class="quick-cost" aria-label="공식 시작 단가 비교"><article class="cost-card"><h3>AI Slides · 10장 제작</h3><span class="muted">시작 비용 · 무료 할당량 미적용</span><div class="cost-row"><span>Standard</span><div class="cost-track"><span style="width:10%"></span></div><b>100</b></div><div class="cost-row ultra"><span>Ultra</span><div class="cost-track"><span style="width:100%"></span></div><b>1,000</b></div></article><article class="cost-card"><h3>AI Docs · 10페이지 제작</h3><span class="muted">시작 비용 · 무료 할당량 미적용</span><div class="cost-row"><span>Standard</span><div class="cost-track"><span style="width:25%"></span></div><b>100</b></div><div class="cost-row ultra"><span>Ultra</span><div class="cost-track"><span style="width:100%"></span></div><b>400</b></div></article></div><div class="filter"><div class="control"><label for="search">도구 또는 키워드 검색</label><input id="search" type="search" placeholder="예: AI Slides, 영상, Ultra"></div><div class="control"><label for="category">분야</label><select id="category"><option value="">전체 분야</option><option>영상</option><option>문서</option><option>에이전트</option><option>자동화</option><option>개발</option><option>오디오</option><option>이미지</option></select></div><div class="control"><label for="risk">소모 위험도</label><select id="risk"><option value="">전체 위험도</option><option value="high">높음 이상</option><option value="medium">중간·낮음</option><option value="other">누적·조건별</option></select></div><button id="clear" class="btn alt">초기화</button></div><p class="resultcount" id="count" aria-live="polite">20개 도구 표시</p>
 <div class="tablebox tools"><table><thead><tr><th>순위 / 도구</th><th>위험도</th><th>비용 기준</th><th>무료 Free</th><th>유료 Plus / Pro</th><th>출처</th></tr></thead><tbody><tr data-cat="영상" data-search="ai video · media studio 영상 영상 매우 높음 영상 길이·해상도·모델·생성 횟수에 따라 달라짐 잔액 안에서 생성, 워터마크·다운로드 제한 영상 생성은 항상 크레딧 차감; 유료 다운로드"><td data-label="순위 / 도구"><span class="rank">1</span><strong>AI Video · Media Studio 영상</strong><small>영상</small></td><td data-label="소모 위험도"><span class="badge red">매우 높음</span></td><td data-label="비용 기준">영상 길이·해상도·모델·생성 횟수에 따라 달라짐</td><td data-label="무료 Free">잔액 안에서 생성, 워터마크·다운로드 제한</td><td data-label="유료 Plus / Pro">영상 생성은 항상 크레딧 차감; 유료 다운로드</td><td data-label="공식 안내"><a href="https://www.genspark.ai/helpcenter/ai-video" target="_blank" rel="noopener">도움말 ↗</a></td></tr><tr data-cat="문서" data-search="ai slides · ultra 문서 매우 높음 standard 10+ / 장, ultra 100+ / 장 생성·웹 발표·공유; pptx/pdf 내보내기 제한 standard 주간 할당량, ultra 크레딧; 내보내기 가능"><td data-label="순위 / 도구"><span class="rank">2</span><strong>AI Slides · Ultra</strong><small>문서</small></td><td data-label="소모 위험도"><span class="badge red">매우 높음</span></td><td data-label="비용 기준">Standard 10+ / 장, Ultra 100+ / 장</td><td data-label="무료 Free">생성·웹 발표·공유; PPTX/PDF 내보내기 제한</td><td data-label="유료 Plus / Pro">Standard 주간 할당량, Ultra 크레딧; 내보내기 가능</td><td data-label="공식 안내"><a href="https://www.genspark.ai/helpcenter/ai-slides" target="_blank" rel="noopener">도움말 ↗</a></td></tr><tr data-cat="에이전트" data-search="super agent 에이전트 매우 높음 standard 보통 10~60 / 요청, ultra 50~500 / 요청 최소 잔액 충족 시 실행 가능 standard 주간 할당량, ultra·복합 작업 주의"><td data-label="순위 / 도구"><span class="rank">3</span><strong>Super Agent</strong><small>에이전트</small></td><td data-label="소모 위험도"><span class="badge red">매우 높음</span></td><td data-label="비용 기준">Standard 보통 10~60 / 요청, Ultra 50~500 / 요청</td><td data-label="무료 Free">최소 잔액 충족 시 실행 가능</td><td data-label="유료 Plus / Pro">Standard 주간 할당량, Ultra·복합 작업 주의</td><td data-label="공식 안내"><a href="https://www.genspark.ai/helpcenter/super-agent" target="_blank" rel="noopener">도움말 ↗</a></td></tr><tr data-cat="자동화" data-search="claw · workflows 자동화 누적 주의 자동 실행·테스트·heartbeat 횟수에 따라 누적 로컬 claw는 크레딧 필요; 예약 실행 제약 크레딧 차감; claw 클라우드 별도 구독"><td data-label="순위 / 도구"><span class="rank">4</span><strong>Claw · Workflows</strong><small>자동화</small></td><td data-label="소모 위험도"><span class="badge amber">누적 주의</span></td><td data-label="비용 기준">자동 실행·테스트·Heartbeat 횟수에 따라 누적</td><td data-label="무료 Free">로컬 Claw는 크레딧 필요; 예약 실행 제약</td><td data-label="유료 Plus / Pro">크레딧 차감; Claw 클라우드 별도 구독</td><td data-label="공식 안내"><a href="https://www.genspark.ai/helpcenter/genspark-claw" target="_blank" rel="noopener">도움말 ↗</a></td></tr><tr data-cat="영상" data-search="media studio · 3d 영상 높음 3d·영상·오디오 렌더링 설정별 비용 잔액 내 제한적 이용 standard 기획 및 기본 이미지 일부 할당량; 렌더링 차감"><td data-label="순위 / 도구"><span class="rank">5</span><strong>Media Studio · 3D</strong><small>영상</small></td><td data-label="소모 위험도"><span class="badge amber">높음</span></td><td data-label="비용 기준">3D·영상·오디오 렌더링 설정별 비용</td><td data-label="무료 Free">잔액 내 제한적 이용</td><td data-label="유료 Plus / Pro">Standard 기획 및 기본 이미지 일부 할당량; 렌더링 차감</td><td data-label="공식 안내"><a href="https://www.genspark.ai/helpcenter/media-studio" target="_blank" rel="noopener">도움말 ↗</a></td></tr><tr data-cat="개발" data-search="genspark code 개발 높음 모델·개발 범위·오류 수정 횟수 일부 모델과 코드 제작, 다운로드·github 연동; 고비용 모델 잔액 제한 크레딧 사용, 지원 플랜 자체 호스팅"><td data-label="순위 / 도구"><span class="rank">6</span><strong>Genspark Code</strong><small>개발</small></td><td data-label="소모 위험도"><span class="badge amber">높음</span></td><td data-label="비용 기준">모델·개발 범위·오류 수정 횟수</td><td data-label="무료 Free">일부 모델과 코드 제작, 다운로드·GitHub 연동; 고비용 모델 잔액 제한</td><td data-label="유료 Plus / Pro">크레딧 사용, 지원 플랜 자체 호스팅</td><td data-label="공식 안내"><a href="https://www.genspark.ai/helpcenter/ai-developer" target="_blank" rel="noopener">도움말 ↗</a></td></tr><tr data-cat="오디오" data-search="ai music 오디오 높음 모델별 비용; auto-select 최대 4개 결과 과금 잔액 내 생성·재생; 웹 mp3 다운로드 제한 기획 일부 할당량, 실제 음악 생성 차감"><td data-label="순위 / 도구"><span class="rank">7</span><strong>AI Music</strong><small>오디오</small></td><td data-label="소모 위험도"><span class="badge amber">높음</span></td><td data-label="비용 기준">모델별 비용; Auto-select 최대 4개 결과 과금</td><td data-label="무료 Free">잔액 내 생성·재생; 웹 MP3 다운로드 제한</td><td data-label="유료 Plus / Pro">기획 일부 할당량, 실제 음악 생성 차감</td><td data-label="공식 안내"><a href="https://www.genspark.ai/helpcenter/ai-music" target="_blank" rel="noopener">도움말 ↗</a></td></tr><tr data-cat="오디오" data-search="ai audio · ai pods 오디오 높음 분량·모델·생성 횟수; 팟캐스트 분량에 따라 증가 잔액 내 생성; 웹 다운로드 제한 실제 음성 생성 크레딧 차감"><td data-label="순위 / 도구"><span class="rank">8</span><strong>AI Audio · AI Pods</strong><small>오디오</small></td><td data-label="소모 위험도"><span class="badge amber">높음</span></td><td data-label="비용 기준">분량·모델·생성 횟수; 팟캐스트 분량에 따라 증가</td><td data-label="무료 Free">잔액 내 생성; 웹 다운로드 제한</td><td data-label="유료 Plus / Pro">실제 음성 생성 크레딧 차감</td><td data-label="공식 안내"><a href="https://www.genspark.ai/helpcenter/ai-pods" target="_blank" rel="noopener">도움말 ↗</a></td></tr><tr data-cat="이미지" data-search="ai image 이미지 중간~높음 모델·품질·해상도·수량별 차감 전 이미지 크레딧 사용, 워터마크 지정 모델·설정은 미차감; 고급·4k 등 과금"><td data-label="순위 / 도구"><span class="rank">9</span><strong>AI Image</strong><small>이미지</small></td><td data-label="소모 위험도"><span class="badge amber">중간~높음</span></td><td data-label="비용 기준">모델·품질·해상도·수량별 차감</td><td data-label="무료 Free">전 이미지 크레딧 사용, 워터마크</td><td data-label="유료 Plus / Pro">지정 모델·설정은 미차감; 고급·4K 등 과금</td><td data-label="공식 안내"><a href="https://www.genspark.ai/helpcenter/ai-image" target="_blank" rel="noopener">도움말 ↗</a></td></tr><tr data-cat="문서" data-search="ai docs · ultra 문서 중간~높음 standard 10+ / 페이지, ultra 40+ / 페이지 문서 생성; word·pdf 내보내기 제한 standard 할당량; ultra 차감; 파일 내보내기"><td data-label="순위 / 도구"><span class="rank">10</span><strong>AI Docs · Ultra</strong><small>문서</small></td><td data-label="소모 위험도"><span class="badge green">중간~높음</span></td><td data-label="비용 기준">Standard 10+ / 페이지, Ultra 40+ / 페이지</td><td data-label="무료 Free">문서 생성; Word·PDF 내보내기 제한</td><td data-label="유료 Plus / Pro">Standard 할당량; Ultra 차감; 파일 내보내기</td><td data-label="공식 안내"><a href="https://www.genspark.ai/helpcenter/ai-docs" target="_blank" rel="noopener">도움말 ↗</a></td></tr><tr data-cat="에이전트" data-search="deep research 에이전트 중간 조사 범위·자료량·실행 모드 크레딧 사용 standard 무료 할당량; ultra 크레딧"><td data-label="순위 / 도구"><span class="rank">11</span><strong>Deep Research</strong><small>에이전트</small></td><td data-label="소모 위험도"><span class="badge green">중간</span></td><td data-label="비용 기준">조사 범위·자료량·실행 모드</td><td data-label="무료 Free">크레딧 사용</td><td data-label="유료 Plus / Pro">Standard 무료 할당량; Ultra 크레딧</td><td data-label="공식 안내"><a href="https://www.genspark.ai/helpcenter" target="_blank" rel="noopener">도움말 ↗</a></td></tr><tr data-cat="이미지" data-search="genspark design 이미지 중간 디자인 분량·품질·수정 횟수 크레딧 사용 standard 무료 할당량; 그 외 작업 과금"><td data-label="순위 / 도구"><span class="rank">12</span><strong>Genspark Design</strong><small>이미지</small></td><td data-label="소모 위험도"><span class="badge green">중간</span></td><td data-label="비용 기준">디자인 분량·품질·수정 횟수</td><td data-label="무료 Free">크레딧 사용</td><td data-label="유료 Plus / Pro">Standard 무료 할당량; 그 외 작업 과금</td><td data-label="공식 안내"><a href="https://www.genspark.ai/helpcenter/genspark-design" target="_blank" rel="noopener">도움말 ↗</a></td></tr><tr data-cat="문서" data-search="ai sheets 문서 낮음~중간 데이터 분량·분석 복잡도 크레딧 사용; 내보내기 제한 standard 할당량; 지원 파일 내보내기"><td data-label="순위 / 도구"><span class="rank">13</span><strong>AI Sheets</strong><small>문서</small></td><td data-label="소모 위험도"><span class="badge green">낮음~중간</span></td><td data-label="비용 기준">데이터 분량·분석 복잡도</td><td data-label="무료 Free">크레딧 사용; 내보내기 제한</td><td data-label="유료 Plus / Pro">Standard 할당량; 지원 파일 내보내기</td><td data-label="공식 안내"><a href="https://www.genspark.ai/helpcenter/ai-sheets" target="_blank" rel="noopener">도움말 ↗</a></td></tr><tr data-cat="에이전트" data-search="fact check 에이전트 낮음~중간 검증 범위·자료량 크레딧 사용 standard 무료 할당량"><td data-label="순위 / 도구"><span class="rank">14</span><strong>Fact Check</strong><small>에이전트</small></td><td data-label="소모 위험도"><span class="badge green">낮음~중간</span></td><td data-label="비용 기준">검증 범위·자료량</td><td data-label="무료 Free">크레딧 사용</td><td data-label="유료 Plus / Pro">Standard 무료 할당량</td><td data-label="공식 안내"><a href="https://www.genspark.ai/helpcenter" target="_blank" rel="noopener">도움말 ↗</a></td></tr><tr data-cat="에이전트" data-search="ai chat 에이전트 낮음 모델·입력 및 출력 분량 매 요청 크레딧, 일부 모델 제한 코어 모델 미차감 한도; 플래그십은 차감"><td data-label="순위 / 도구"><span class="rank">15</span><strong>AI Chat</strong><small>에이전트</small></td><td data-label="소모 위험도"><span class="badge green">낮음</span></td><td data-label="비용 기준">모델·입력 및 출력 분량</td><td data-label="무료 Free">매 요청 크레딧, 일부 모델 제한</td><td data-label="유료 Plus / Pro">코어 모델 미차감 한도; 플래그십은 차감</td><td data-label="공식 안내"><a href="https://www.genspark.ai/helpcenter/ai-chat" target="_blank" rel="noopener">도움말 ↗</a></td></tr><tr data-cat="에이전트" data-search="secondbrain 에이전트 조건별 자료량·실행 모드 크레딧 사용 standard 무료 할당량"><td data-label="순위 / 도구"><span class="rank">—</span><strong>SecondBrain</strong><small>에이전트</small></td><td data-label="소모 위험도"><span class="badge plain">조건별</span></td><td data-label="비용 기준">자료량·실행 모드</td><td data-label="무료 Free">크레딧 사용</td><td data-label="유료 Plus / Pro">Standard 무료 할당량</td><td data-label="공식 안내"><a href="https://www.genspark.ai/helpcenter" target="_blank" rel="noopener">도움말 ↗</a></td></tr><tr data-cat="자동화" data-search="agentbase 자동화 조건별 구축·편집·워크플로 실행 구축·편집 차감; 공개 폼 게시 제한 standard 채팅 할당량, 자동 실행은 크레딧"><td data-label="순위 / 도구"><span class="rank">—</span><strong>AgentBase</strong><small>자동화</small></td><td data-label="소모 위험도"><span class="badge plain">조건별</span></td><td data-label="비용 기준">구축·편집·워크플로 실행</td><td data-label="무료 Free">구축·편집 차감; 공개 폼 게시 제한</td><td data-label="유료 Plus / Pro">Standard 채팅 할당량, 자동 실행은 크레딧</td><td data-label="공식 안내"><a href="https://www.genspark.ai/helpcenter/agentbase" target="_blank" rel="noopener">도움말 ↗</a></td></tr><tr data-cat="문서" data-search="ai meeting notes 문서 조건별 녹음·업로드 시간 최초 60분 이후 크레딧 하루 최대 24시간 녹음 및 요약 지원"><td data-label="순위 / 도구"><span class="rank">—</span><strong>AI Meeting Notes</strong><small>문서</small></td><td data-label="소모 위험도"><span class="badge plain">조건별</span></td><td data-label="비용 기준">녹음·업로드 시간</td><td data-label="무료 Free">최초 60분 이후 크레딧</td><td data-label="유료 Plus / Pro">하루 최대 24시간 녹음 및 요약 지원</td><td data-label="공식 안내"><a href="https://www.genspark.ai/helpcenter/membership-plans" target="_blank" rel="noopener">도움말 ↗</a></td></tr><tr data-cat="오디오" data-search="speakly 오디오 조건별 음성 입력 사용량 주 4,000단어 주간 단어 수 제한 없음, 크레딧 미차감"><td data-label="순위 / 도구"><span class="rank">—</span><strong>Speakly</strong><small>오디오</small></td><td data-label="소모 위험도"><span class="badge plain">조건별</span></td><td data-label="비용 기준">음성 입력 사용량</td><td data-label="무료 Free">주 4,000단어</td><td data-label="유료 Plus / Pro">주간 단어 수 제한 없음, 크레딧 미차감</td><td data-label="공식 안내"><a href="https://www.genspark.ai/helpcenter/membership-plans" target="_blank" rel="noopener">도움말 ↗</a></td></tr><tr data-cat="자동화" data-search="call for me 자동화 조건별 전화 국가·통화 시간·음성 모델 이용 불가 plus/pro 통화 및 에이전트 작업 과금"><td data-label="순위 / 도구"><span class="rank">—</span><strong>Call for Me</strong><small>자동화</small></td><td data-label="소모 위험도"><span class="badge plain">조건별</span></td><td data-label="비용 기준">전화 국가·통화 시간·음성 모델</td><td data-label="무료 Free">이용 불가</td><td data-label="유료 Plus / Pro">Plus/Pro 통화 및 에이전트 작업 과금</td><td data-label="공식 안내"><a href="https://www.genspark.ai/helpcenter/call-for-me" target="_blank" rel="noopener">도움말 ↗</a></td></tr></tbody></table></div><p id="empty" class="note" hidden>검색 결과가 없습니다. 검색어 또는 분야를 변경해 보세요.</p>
 <div class="note warn"><strong>영상·음악 제작 전 확인</strong>AI Video의 모델 선택기에는 가격 배수가 표시되며, Media Studio의 생성 설정에서는 예상 비용을 확인할 수 있습니다. AI Music·Audio의 자동 선택은 여러 결과에 별도 과금할 수 있습니다. 일반 생성이 성공하면 마음에 들지 않아도 비용이 발생하며, 기술적으로 실패한 미디어 생성은 일반적으로 환급됩니다.</div></section>
-<section class="section" id="free"><h2>Free 사용자: 하루 100크레딧</h2><div class="grid2"><article class="card"><h3>가능한 작업과 제한</h3><ul><li>크레딧이 있는 동안 제한적 도구 사용</li><li>지급 후 24시간 만료, 미사용분 이월 불가</li><li>평생 누적 무료 한도 도달 시 지급 중단 (공식 안내에서 한도 수치 미확인)</li><li>무료 계정은 추가 크레딧 팩 구매 미지원</li><li>일반적인 문서·영상·음악 다운로드 제한. 단, Code 파일 다운로드 등 제품별 예외 존재</li></ul></article><article class="card"><h3>100크레딧으로 가능한 이론상 분량</h3><div class="tablebox"><table><thead><tr><th>작업</th><th>분량</th></tr></thead><tbody><tr><td>AI Slides Standard</td><td>최대 10장*</td></tr><tr><td>AI Slides Ultra</td><td>1장 분량*</td></tr><tr><td>AI Docs Standard</td><td>최대 10페이지*</td></tr><tr><td>AI Docs Ultra</td><td>약 2페이지*</td></tr><tr><td>Super Agent Standard</td><td>약 1~10회*</td></tr></tbody></table></div><p class="muted">* 시작 단가·일반 소모 범위 계산. 실행 최소 잔액 및 추가 비용에 따라 실제 생성이 불가능할 수 있습니다.</p></article></div></section>
+<section class="section" id="free"><h2>Free 사용자: 하루 100크레딧</h2><div class="grid2"><article class="card"><h3>가능한 작업과 제한</h3><ul><li>크레딧이 있는 동안 제한적 도구 사용</li><li>지급 후 24시간 만료, 미사용분 이월 불가</li><li>평생 누적 무료 한도 도달 시 지급 중단 (공식 안내에서 한도 수치 미확인)</li><li>무료 계정은 추가 크레딧 팩 구매 미지원</li><li>일반적인 문서·영상·음악 다운로드 제한. 단, Code 파일 다운로드 등 제품별 예외 존재</li></ul></article><article class="card"><h3>100크레딧으로 가능한 이론상 분량</h3><div class="tablebox compact-table two-cols"><table><thead><tr><th>작업</th><th>분량</th></tr></thead><tbody><tr><td data-label="작업">AI Slides Standard</td><td data-label="분량">최대 10장*</td></tr><tr><td data-label="작업">AI Slides Ultra</td><td data-label="분량">1장 분량*</td></tr><tr><td data-label="작업">AI Docs Standard</td><td data-label="분량">최대 10페이지*</td></tr><tr><td data-label="작업">AI Docs Ultra</td><td data-label="분량">약 2페이지*</td></tr><tr><td data-label="작업">Super Agent Standard</td><td data-label="분량">약 1~10회*</td></tr></tbody></table></div><p class="muted">* 시작 단가·일반 소모 범위 계산. 실행 최소 잔액 및 추가 비용에 따라 실제 생성이 불가능할 수 있습니다.</p></article></div></section>
 <section class="section" id="quota"><h2>유료 회원의 3가지 이용 한도</h2><div class="grid3"><article class="card statbox"><b>7일</b><h3>주간 무료 할당량</h3><p>대상 Standard 에이전트 작업에 적용. 첫 이용부터 7일 후 초기화. Pro는 Plus의 10배이며 절대 수량은 공개 자료에서 확인되지 않았습니다.</p></article><article class="card statbox"><b>5시간</b><h3>채팅·이미지 한도</h3><p>AI Chat과 AI Image는 각각 별도의 한도가 있습니다. 지정 모델 및 설정에만 크레딧 미차감 혜택이 적용됩니다.</p></article><article class="card statbox"><b>매월</b><h3>기본 월간 크레딧</h3><p>할당량 소진 시 크레딧으로 전환될 수 있으며 결제 주기 종료 시 미사용분은 이월되지 않습니다. 추가 팩은 3개월 유효.</p></article></div>
 <div class="note"><strong>크레딧 차감 방지</strong>사용량 페이지에서 Ask First(먼저 묻기)를 켜면 Standard 무료 할당량이 끝난 뒤 크레딧을 사용할지 확인할 수 있습니다. 고급 모델·미디어 생성 과금을 모두 막는 기능은 아닙니다.</div>
-<h3 style="margin:26px 0 12px">가입일에 따라 달라지는 2026년 12월 혜택</h3><div class="tablebox"><table><thead><tr><th>항목</th><th>9월 18일 이전부터 구독 유지</th><th>9월 18일 이후 신규 가입</th></tr></thead><tbody><tr><td>AI Chat</td><td>기존 포함 모델 혜택 유지</td><td>코어 미차감, 플래그십 차감</td></tr><tr><td>AI Image</td><td>기존 혜택 유지, 신규 고급 모델 등 예외</td><td>지정 모델·크기·품질만 미차감</td></tr><tr><td>5시간 한도 도달</td><td>초기화까지 이용 제한</td><td>월간 크레딧으로 계속 사용</td></tr><tr><td>주간 할당량</td><td>제공</td><td>제공</td></tr></tbody></table></div><div class="note warn"><strong>2027년 1월 1일부터</strong>기존 구독자도 새로운 정책 적용. AI Chat·AI Image를 무제한 무료라고 이해하지 마세요.</div><p class="muted">추가 팩: 일반 Plus·Pro 및 Go $20 / 7,500크레딧, 최상위 Pro $40 / 20,000크레딧(계정별 구매 화면 확인). 유효기간 3개월. 기본 월간 크레딧과 구분됩니다.</p></section>
+<h3 style="margin:26px 0 12px">가입일에 따라 달라지는 2026년 12월 혜택</h3><div class="tablebox compact-table"><table><thead><tr><th>항목</th><th>9월 18일 이전부터 구독 유지</th><th>9월 18일 이후 신규 가입</th></tr></thead><tbody><tr><td data-label="항목">AI Chat</td><td data-label="9월 18일 이전부터 구독 유지">기존 포함 모델 혜택 유지</td><td data-label="9월 18일 이후 신규 가입">코어 미차감, 플래그십 차감</td></tr><tr><td data-label="항목">AI Image</td><td data-label="9월 18일 이전부터 구독 유지">기존 혜택 유지, 신규 고급 모델 등 예외</td><td data-label="9월 18일 이후 신규 가입">지정 모델·크기·품질만 미차감</td></tr><tr><td data-label="항목">5시간 한도 도달</td><td data-label="9월 18일 이전부터 구독 유지">초기화까지 이용 제한</td><td data-label="9월 18일 이후 신규 가입">월간 크레딧으로 계속 사용</td></tr><tr><td data-label="항목">주간 할당량</td><td data-label="9월 18일 이전부터 구독 유지">제공</td><td data-label="9월 18일 이후 신규 가입">제공</td></tr></tbody></table></div><div class="note warn"><strong>2027년 1월 1일부터</strong>기존 구독자도 새로운 정책 적용. AI Chat·AI Image를 무제한 무료라고 이해하지 마세요.</div><p class="muted">추가 팩: 일반 Plus·Pro 및 Go $20 / 7,500크레딧, 최상위 Pro $40 / 20,000크레딧(계정별 구매 화면 확인). 유효기간 3개월. 기본 월간 크레딧과 구분됩니다.</p></section>
 <section class="section" id="calculator"><h2>크레딧 예상 계산기</h2><p class="intro">공식 시작 단가 기준으로 제작 규모를 계산합니다. 무료 할당량이 적용되지 않는 상황을 가정한 교육용 시뮬레이션이며 실제 과금 상한이 아닙니다.</p><div class="calc"><form class="card inputs" id="calcForm"><div class="control"><label for="plan">요금제 기본 제공량</label><select id="plan"><option value="100">Free / 일 100</option><option value="10000" selected>Plus / 월 10,000</option><option value="125000">Pro / 월 125,000</option></select></div>
 <div class="pair"><div class="control"><label for="slides">AI Slides 장수</label><input id="slides" type="number" min="0" max="100000" step="1" value="30"></div><div class="control"><label for="sm">Slides 실행 모드</label><select id="sm"><option value="10">Standard (10+ / 장)</option><option value="100">Ultra (100+ / 장)</option></select></div></div>
 <div class="pair"><div class="control"><label for="pages">AI Docs 페이지</label><input id="pages" type="number" min="0" max="100000" step="1" value="10"></div><div class="control"><label for="dm">Docs 실행 모드</label><select id="dm"><option value="10">Standard (10+ / 페이지)</option><option value="40">Ultra (40+ / 페이지)</option></select></div></div>
 <div class="pair"><div class="control"><label for="agent">Super Agent 요청 횟수</label><input id="agent" type="number" min="0" max="100000" step="1" value="5"></div><div class="control"><label for="am">Agent 실행 모드</label><select id="am"><option value="standard">Standard (10~60 / 회)</option><option value="ultra">Ultra (50~500 / 회)</option></select></div></div><div class="control"><label for="extra">영상·음악 등 추가 비용 (직접 입력)</label><input id="extra" type="number" min="0" max="100000000" step="1" value="0"></div><button type="reset" class="btn alt">계산기 초기화</button></form><div class="result" aria-live="polite"><p>예상 크레딧 범위</p><div class="big" id="total">450~700</div><p id="ratio">기본 제공량 대비</p><div class="track" role="presentation"><div class="bar" id="bar"></div></div><p class="status" id="status"></p><div class="detail"><div><span>Slides 시작 비용</span><strong id="sc"></strong></div><div><span>Docs 시작 비용</span><strong id="dc"></strong></div><div><span>Agent 일반 범위</span><strong id="ac"></strong></div><div><span>추가 비용</span><strong id="ec"></strong></div></div><p style="margin-top:18px;font-size:15px">모델·추가 편집·실행 제약에 따라 달라집니다. 영상 등 단가는 Media Studio에서 확인 후 입력하세요.</p></div></div>
-<h3 style="margin:24px 0 12px">PPT 제작 비용 예시</h3><div class="tablebox"><table><thead><tr><th>장수</th><th>Standard 시작 비용</th><th>Ultra 시작 비용</th></tr></thead><tbody><tr><td>5장</td><td>50</td><td>500</td></tr><tr><td>10장</td><td>100</td><td>1,000</td></tr><tr><td>20장</td><td>200</td><td>2,000</td></tr><tr><td>30장</td><td>300</td><td>3,000</td></tr><tr><td>50장</td><td>500</td><td>5,000</td></tr><tr><td>56장</td><td>560</td><td>5,600</td></tr><tr><td>100장</td><td>1,000</td><td>10,000</td></tr></tbody></table></div><p class="muted">단위: 크레딧. Standard는 지원 유료 플랜에서 주간 무료 할당량이 적용되면 월간 크레딧 미차감.</p></section>
+<h3 style="margin:24px 0 12px">PPT 제작 비용 예시</h3><div class="tablebox compact-table"><table><thead><tr><th>장수</th><th>Standard 시작 비용</th><th>Ultra 시작 비용</th></tr></thead><tbody><tr><td data-label="장수">5장</td><td data-label="Standard 시작 비용">50</td><td data-label="Ultra 시작 비용">500</td></tr><tr><td data-label="장수">10장</td><td data-label="Standard 시작 비용">100</td><td data-label="Ultra 시작 비용">1,000</td></tr><tr><td data-label="장수">20장</td><td data-label="Standard 시작 비용">200</td><td data-label="Ultra 시작 비용">2,000</td></tr><tr><td data-label="장수">30장</td><td data-label="Standard 시작 비용">300</td><td data-label="Ultra 시작 비용">3,000</td></tr><tr><td data-label="장수">50장</td><td data-label="Standard 시작 비용">500</td><td data-label="Ultra 시작 비용">5,000</td></tr><tr><td data-label="장수">56장</td><td data-label="Standard 시작 비용">560</td><td data-label="Ultra 시작 비용">5,600</td></tr><tr><td data-label="장수">100장</td><td data-label="Standard 시작 비용">1,000</td><td data-label="Ultra 시작 비용">10,000</td></tr></tbody></table></div><p class="muted">단위: 크레딧. Standard는 지원 유료 플랜에서 주간 무료 할당량이 적용되면 월간 크레딧 미차감.</p></section>
 <section class="section" id="tips"><h2>크레딧 절약 체크리스트</h2><p class="intro">실천한 항목을 체크하세요. <strong id="progress" aria-live="polite">0 / 10 완료</strong></p><div class="checklist"><label><input type="checkbox" data-check="0"><span>Standard 모드를 기본으로 이용하기</span></label><label><input type="checkbox" data-check="1"><span>유료 주간 무료 할당량 우선 활용하기</span></label><label><input type="checkbox" data-check="2"><span>AI Chat·Image 크레딧 미차감 모델 확인하기</span></label><label><input type="checkbox" data-check="3"><span>짧은 영상으로 먼저 테스트하기</span></label><label><input type="checkbox" data-check="4"><span>최종 이미지에만 고해상도 적용하기</span></label><label><input type="checkbox" data-check="5"><span>음악·오디오는 단일 모델 선택하기</span></label><label><input type="checkbox" data-check="6"><span>PPT 목차와 분량을 먼저 확정하기</span></label><label><input type="checkbox" data-check="7"><span>사소한 수정은 수동 편집하기</span></label><label><input type="checkbox" data-check="8"><span>불필요한 자동 실행·Heartbeat 중지하기</span></label><label><input type="checkbox" data-check="9"><span>Ask First 및 크레딧 사용 내역 확인하기</span></label></div></section>
 <section class="section" id="sources"><h2>공식 참고 자료</h2><div class="sources"><a href="https://www.genspark.ai/ko/helpcenter/membership-plans" target="_blank" rel="noopener">멤버십 요금제 ↗</a><a href="https://www.genspark.ai/ko/helpcenter/credits-guide" target="_blank" rel="noopener">크레딧 가이드 ↗</a><a href="https://www.genspark.ai/helpcenter/ai-slides" target="_blank" rel="noopener">AI Slides ↗</a><a href="https://www.genspark.ai/helpcenter/ai-docs" target="_blank" rel="noopener">AI Docs ↗</a><a href="https://www.genspark.ai/helpcenter/super-agent" target="_blank" rel="noopener">Super Agent ↗</a><a href="https://www.genspark.ai/helpcenter/ai-image" target="_blank" rel="noopener">AI Image ↗</a><a href="https://www.genspark.ai/helpcenter/ai-video" target="_blank" rel="noopener">AI Video ↗</a><a href="https://www.genspark.ai/helpcenter/media-studio" target="_blank" rel="noopener">Media Studio ↗</a><a href="https://www.genspark.ai/helpcenter/ai-chat" target="_blank" rel="noopener">AI Chat ↗</a><a href="https://www.genspark.ai/helpcenter/genspark-claw" target="_blank" rel="noopener">Claw ↗</a><a href="https://www.genspark.ai/helpcenter/workflows" target="_blank" rel="noopener">Workflows ↗</a><a href="https://www.genspark.ai/helpcenter/troubleshooting-guide" target="_blank" rel="noopener">문제 해결 ↗</a></div><p class="note">2026년 12월 21일 공식 공개 자료를 바탕으로 정리한 교육용 안내입니다. 모든 모델을 직접 실측한 자료가 아니며 지역·계정·프로모션·업데이트에 따라 과금 및 제공 기능이 달라질 수 있습니다.</p><a class="btn" href="https://www.genspark.ai/ko" target="_blank" rel="noopener">젠스파크 열기 ↗</a> <button class="btn alt" id="print">인쇄 / PDF 저장</button></section></main>
 <footer class="footer"><div class="wrap"><p>유쌤클래스 · AI 학습실 | 교육생용 크레딧 가이드</p><p><a href="./">전체 기능 가이드와 실습 프롬프트로 돌아가기</a></p></div></footer><a class="toplink" href="#top" aria-label="맨 위로">↑ TOP</a>
 <script>
 "use strict";const el=id=>document.getElementById(id);const trs=[...document.querySelectorAll(".tools tbody tr")];function filter(){const q=el("search").value.trim().toLowerCase();const cat=el("category").value;const risk=el("risk").value;let n=0;for(const tr of trs){const label=tr.querySelector(".badge").textContent.trim();const riskOk=!risk||(risk==="high"&&["매우 높음","높음"].includes(label))||(risk==="medium"&&["중간~높음","중간","낮음~중간","낮음"].includes(label))||(risk==="other"&&["누적 주의","조건별"].includes(label));const ok=riskOk&&(!cat||cat===tr.dataset.cat)&&(!q||q.split(/\s+/).every(term=>tr.dataset.search.includes(term)));tr.hidden=!ok;if(ok)n++}el("count").textContent=n+"개 도구 표시";el("empty").hidden=n!==0}el("search").addEventListener("input",filter);el("category").addEventListener("change",filter);el("risk").addEventListener("change",filter);el("clear").addEventListener("click",()=>{el("search").value="";el("category").value="";el("risk").value="";filter();el("search").focus()});function n(id){const v=Math.floor(Number(el(id).value));return Number.isFinite(v)?Math.max(0,Math.min(v,Number(el(id).max)||1e8)):0}const f=v=>v.toLocaleString("ko-KR");function calc(){const s=n("slides")*Number(el("sm").value),d=n("pages")*Number(el("dm").value),a=n("agent"),extra=n("extra"),ultra=el("am").value==="ultra",lo=a*(ultra?50:10),hi=a*(ultra?500:60),low=s+d+lo+extra,high=s+d+hi+extra,limit=Number(el("plan").value);el("total").textContent=f(low)+"~"+f(high);el("ratio").textContent="기본 제공량 대비 "+(100*low/limit).toFixed(1)+"~"+(100*high/limit).toFixed(1)+"%";el("bar").style.width=Math.min(100,100*high/limit)+"%";el("bar").style.background=high>limit?"#ffb27e":"#72d6bd";el("status").textContent=high>limit?"크레딧 부족 가능성 있음":"계산상 기본 제공량 이내";el("sc").textContent=f(s);el("dc").textContent=f(d);el("ac").textContent=f(lo)+"~"+f(hi);el("ec").textContent=f(extra)}el("calcForm").addEventListener("input",calc);el("calcForm").addEventListener("change",calc);el("calcForm").addEventListener("reset",()=>setTimeout(calc,0));el("calcForm").addEventListener("submit",e=>e.preventDefault());calc();const checks=[...document.querySelectorAll("[data-check]")];function checkProgress(){el("progress").textContent=checks.filter(x=>x.checked).length+" / "+checks.length+" 완료"}checks.forEach(c=>c.addEventListener("change",checkProgress));el("print").addEventListener("click",()=>window.print());
-const links=[...document.querySelectorAll(".nav a")];const sections=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);function updateNav(){let active=sections[0];const y=document.querySelector(".nav").getBoundingClientRect().height+120;for(const section of sections){if(section.getBoundingClientRect().top<=y)active=section}links.forEach(a=>{if(a.getAttribute("href")==="#"+active.id)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")})}let navPending=false;addEventListener("scroll",()=>{if(!navPending){navPending=true;requestAnimationFrame(()=>{updateNav();navPending=false})}},{passive:true});updateNav();
+const links=[...document.querySelectorAll(".nav a")];const sections=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);function updateNav(){let active=sections[0];const y=document.querySelector(".nav").getBoundingClientRect().height+120;for(const section of sections){if(section.getBoundingClientRect().top<=y)active=section}links.forEach(a=>{if(a.getAttribute("href")==="#"+active.id)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")});if(document.activeElement!==el("sectionJump"))el("sectionJump").value="#"+active.id;}let navPending=false;addEventListener("scroll",()=>{if(!navPending){navPending=true;requestAnimationFrame(()=>{updateNav();navPending=false})}},{passive:true});updateNav();el("sectionJump").addEventListener("change",()=>{const target=el("sectionJump").value;if(sections.some(s=>"#"+s.id===target))location.hash=target;});
 </script></body></html>
