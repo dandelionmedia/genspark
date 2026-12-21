@@ -257,6 +257,12 @@ h1,h2,h3{letter-spacing:-.045em}
 @media screen and (min-width:1025px) and (max-height:740px){.toolbar{position:static}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
+
+@media screen{
+html{scroll-behavior:auto}
+.lesson:target,.lesson[open]{border-color:#78b8a6}
+.lesson[open] .lesson-body{display:block}
+}
 </style>
 </head>
 <body id="top"><a class="skip" href="#catalog">실습 목록 바로가기</a>
@@ -1096,7 +1102,7 @@ function notify(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show
 function persist(){try{localStorage.setItem(KEY,JSON.stringify([...saved]))}catch(e){}}
 function progress(){const count=saved.size;$$('.progress-num').forEach(el=>el.textContent=count+' / '+data.length);$$('.progress-track').forEach(el=>{el.setAttribute('aria-valuenow',count);el.firstElementChild.style.width=(count/data.length*100)+'%'})}
 function categories(){const all=[{id:'all',name:'전체 실습',count:data.length},...groups];$('#categories').innerHTML=all.map(g=>'<button type="button" class="category'+(selected===g.id?' active':'')+'" data-group="'+g.id+'" aria-pressed="'+(selected===g.id)+'"><span>'+esc(g.name)+'</span><span>'+g.count+'</span></button>').join('');$('#mobileCategory').innerHTML=all.map(g=>'<option value="'+g.id+'">'+esc(g.name)+' ('+g.count+')</option>').join('');$('#mobileCategory').value=selected}
-function card(d){let copied=saved.has(d.id),open=expand||history.has(d.id);return '<details class="lesson'+(copied?' copied':'')+'" data-id="'+d.id+'" '+(open?'open':'')+'><summary><span class="index" aria-hidden="true">'+String(d.id).padStart(3,'0')+'</span><div class="info"><h3>'+esc(d.name)+'</h3><p class="topic">'+esc(d.topic)+'</p></div><span class="done-badge">복사완료</span><span class="chevron" aria-hidden="true">⌄</span></summary><div class="lesson-body"><p class="role"><strong>역할:</strong> '+esc(d.role)+'</p><p class="prep"><strong>실습 준비:</strong> '+esc(d.prep)+'</p><div class="promptbox"><div class="prompt-head"><strong>실습 프롬프트</strong><button type="button" class="copy'+(copied?' done':'')+'" data-copy="'+d.id+'" aria-label="'+esc(d.name)+' 프롬프트 '+(copied?'다시 복사':'복사')+'">'+(copied?iconDone+'복사완료':iconCopy+'복사하기')+'</button></div><div class="prompt">'+esc(d.prompt)+'</div></div><div class="lesson-footer"><a class="back-guide" href="#tool-'+d.id+'">기능·도구 설명 보기 ←</a><a href="'+esc(d.source)+'" target="_blank" rel="noopener noreferrer">공식 안내 확인 ↗</a><a href="https://www.genspark.ai/ko" target="_blank" rel="noopener noreferrer">젠스파크에서 실습 ↗</a></div></div></details>'}
+function card(d){let copied=saved.has(d.id),open=expand||history.has(d.id);return '<details class="lesson'+(copied?' copied':'')+'" id="practice-'+d.id+'" data-id="'+d.id+'" '+(open?'open':'')+'><summary><span class="index" aria-hidden="true">'+String(d.id).padStart(3,'0')+'</span><div class="info"><h3>'+esc(d.name)+'</h3><p class="topic">'+esc(d.topic)+'</p></div><span class="done-badge">복사완료</span><span class="chevron" aria-hidden="true">⌄</span></summary><div class="lesson-body"><p class="role"><strong>역할:</strong> '+esc(d.role)+'</p><p class="prep"><strong>실습 준비:</strong> '+esc(d.prep)+'</p><div class="promptbox"><div class="prompt-head"><strong>실습 프롬프트</strong><button type="button" class="copy'+(copied?' done':'')+'" data-copy="'+d.id+'" aria-label="'+esc(d.name)+' 프롬프트 '+(copied?'다시 복사':'복사')+'">'+(copied?iconDone+'복사완료':iconCopy+'복사하기')+'</button></div><div class="prompt">'+esc(d.prompt)+'</div></div><div class="lesson-footer"><a class="back-guide" href="#tool-'+d.id+'">기능·도구 설명 보기 ←</a><a href="'+esc(d.source)+'" target="_blank" rel="noopener noreferrer">공식 안내 확인 ↗</a><a href="https://www.genspark.ai/ko" target="_blank" rel="noopener noreferrer">젠스파크에서 실습 ↗</a></div></div></details>'}
 function render(){const terms=query.toLocaleLowerCase('ko').split(/\s+/).filter(Boolean);current=data.filter(d=>(selected==='all'||selected===d.group)&&(mode==='all'||mode==='done'&&saved.has(d.id)||mode==='todo'&&!saved.has(d.id))&&terms.every(t=>[d.name,d.topic,d.role,d.prompt,String(d.id).padStart(3,'0')].join(' ').toLocaleLowerCase('ko').includes(t)));let output='';for(const g of groups){const found=current.filter(d=>d.group===g.id);if(found.length)output+='<h3 class="group-title">'+esc(g.name)+'<span class="group-count">'+found.length+'개</span></h3>'+found.map(card).join('')}$('#lessons').innerHTML=output||'<div class="empty"><h3>해당하는 실습이 없습니다.</h3><p>검색어를 바꾸거나 전체 분류를 선택해 주세요.</p></div>';$('#resultCount').innerHTML='<strong>'+current.length+'개</strong> 실습 표시 · 전체 '+data.length+'개';$('#clearSearch').hidden=!query;$('#expandAll').textContent=expand?'모두 닫기':'모두 열기';progress()}
 function selectGroup(group){selected=group;expand=false;history.clear();categories();render()}
 $('#categories').addEventListener('click',e=>{const b=e.target.closest('[data-group]');if(b)selectGroup(b.dataset.group)});$('#mobileCategory').addEventListener('change',e=>selectGroup(e.target.value));
@@ -1126,35 +1132,94 @@ function filterGuide(){
 }
 guideSearch.addEventListener('input',filterGuide);
 $('#guideClear').addEventListener('click',()=>{guideSearch.value='';filterGuide();guideSearch.focus()});
-$('#chapterSelect').addEventListener('change',e=>{if(e.target.value){location.hash=e.target.value;e.target.value=''}});
+$('#chapterSelect').addEventListener('change',e=>{if(e.target.value){navigate('#'+e.target.value);e.target.value=''}});
 guidePanel.addEventListener('click',async e=>{const b=e.target.closest('[data-workbook-copy]');if(!b)return;b.disabled=true;const ok=await copyText(b.dataset.workbookCopy);b.disabled=false;if(ok){b.textContent='복사완료';b.classList.add('done');notify('교재 프롬프트 복사완료!')}else notify('복사가 차단되었습니다. 직접 선택해 복사해 주세요.')});
-function showPanel(which){$("[data-nav]").forEach(a=>{if(a.dataset.nav===which)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});$('[data-panel]').forEach(el=>el.hidden=el.dataset.panel!==which);$('#guideTab').toggleAttribute('aria-current',which==='guide');$('#practiceTab').toggleAttribute('aria-current',which==='practice');$(which==='guide'?'#guideTab':'#practiceTab').setAttribute('aria-current','page')}
-function goTo(el){if(!el)return;requestAnimationFrame(()=>requestAnimationFrame(()=>{
- const header=$('.topbar'),toolbar=$('.toolbar');let offset=16;
- if(getComputedStyle(header).position==='sticky')offset+=header.offsetHeight;
- if(el.matches('.lesson')&&getComputedStyle(toolbar).position==='sticky')offset+=toolbar.offsetHeight+10;
- const top=el.getBoundingClientRect().top+window.scrollY-offset;
- window.scrollTo({top:Math.max(0,top),behavior:'instant'});
-}))}
-function route(){
- const hash=location.hash.slice(1),m=/^practice-(\d+)$/.exec(hash);
- if(m){
-  const id=Number(m[1]),d=data.find(v=>v.id===id);if(!d)return;
-  showPanel('practice');selected=d.group;mode='all';query='';expand=false;history.clear();history.add(id);$('#search').value='';
-  $$('[data-mode]').forEach(b=>{const on=b.dataset.mode==='all';b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
-  categories();render();const el=$('.lesson[data-id="'+id+'"]');if(el){el.open=true;goTo(el)}return;
- }
- if(hash==='practice'||hash==='catalog'||hash==='guide'){
-  showPanel('practice');goTo(hash==='guide'?$('#guide'):$('#catalog'));return;
- }
- if(hash==='guidebook'||hash.startsWith('chapter-')||hash.startsWith('tool-')){
-  showPanel('guide');guideSearch.value='';filterGuide();goTo(document.getElementById(hash));return;
- }
- if(hash==='top'){window.scrollTo({top:0,behavior:'instant'});return}
- showPanel('guide');
+// Direct, repeatable navigation for guide, practice and individual exercises.
+function showPanel(which){
+  $$('[data-panel]').forEach(el=>{el.hidden=el.dataset.panel!==which});
+  $$('[data-nav]').forEach(a=>{
+    if(a.dataset.nav===which)a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
+  const guideTab=$('#guideTab'),practiceTab=$('#practiceTab');
+  if(which==='guide'){guideTab.setAttribute('aria-current','page');practiceTab.removeAttribute('aria-current')}
+  else{practiceTab.setAttribute('aria-current','page');guideTab.removeAttribute('aria-current')}
 }
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;if(a.getAttribute('href')===location.hash){e.preventDefault();route()}});
-window.addEventListener('hashchange',route);route();
+let routeSequence=0;
+function goTo(el,sequence){
+  if(!el)return;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(sequence!==routeSequence||!el.isConnected||el.closest('[hidden]'))return;
+    const header=$('.topbar'),toolbar=$('.toolbar');
+    let offset=16;
+    if(header&&getComputedStyle(header).position==='sticky')offset+=header.offsetHeight;
+    if(el.matches('.lesson')&&toolbar&&getComputedStyle(toolbar).position==='sticky')offset+=toolbar.offsetHeight+10;
+    const top=el.getBoundingClientRect().top+window.scrollY-offset;
+    window.scrollTo({top:Math.max(0,top),behavior:'auto'});
+    if(el.matches('.lesson')){
+      const summary=el.querySelector('summary');
+      if(summary){try{summary.focus({preventScroll:true})}catch(_){}}
+    }
+  }));
+}
+function resetPractice(group='all',id=null){
+  selected=group;mode='all';query='';expand=false;
+  history.clear();if(id!==null)history.add(id);
+  $('#search').value='';
+  $$('[data-mode]').forEach(b=>{
+    const on=b.dataset.mode==='all';
+    b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));
+  });
+  categories();render();
+}
+function route(hashValue=window.location.hash){
+  const sequence=++routeSequence;
+  const hash=String(hashValue||'').replace(/^#/,'');
+  const m=/^practice-(\d+)$/.exec(hash);
+  if(m){
+    const id=Number(m[1]),d=data.find(v=>v.id===id);
+    showPanel('practice');
+    if(!d){resetPractice();goTo($('#catalog'),sequence);return}
+    resetPractice(d.group,id);
+    const item=document.getElementById('practice-'+id);
+    if(item){item.open=true;goTo(item,sequence)}
+    else goTo($('#catalog'),sequence);
+    return;
+  }
+  if(hash==='practice'||hash==='catalog'||hash==='guide'){
+    showPanel('practice');
+    resetPractice();
+    goTo(hash==='guide'?$('#guide'):$('#catalog'),sequence);
+    return;
+  }
+  if(hash==='guidebook'||hash.startsWith('chapter-')||hash.startsWith('tool-')){
+    showPanel('guide');
+    guideSearch.value='';filterGuide();
+    goTo(document.getElementById(hash)||$('#guidebook'),sequence);return;
+  }
+  if(hash==='top'){window.scrollTo({top:0,behavior:'auto'});return}
+  showPanel('guide');
+}
+function navigate(hash){
+  // Update the URL without racing the browser's native fragment jump.
+  if(window.location.hash!==hash){
+    try{window.history.pushState(null,'',hash)}
+    catch(_){window.location.hash=hash}
+  }
+  route(hash);
+}
+document.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  const a=e.target.closest('a[href^="#"]');
+  if(!a||a.target==='_blank'||a.hasAttribute('download'))return;
+  const hash=a.getAttribute('href');
+  if(!/^#(?:top|guidebook|practice|catalog|guide|practice-\d+|chapter-\d+|tool-\d+)$/.test(hash))return;
+  e.preventDefault();navigate(hash);
+});
+window.addEventListener('hashchange',()=>route());
+window.addEventListener('popstate',()=>route());
+window.addEventListener('pageshow',e=>{if(e.persisted)route()});
+route();
 
 </script>
 </body>
