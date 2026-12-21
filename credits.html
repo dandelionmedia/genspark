@@ -316,7 +316,47 @@ input,select,button{max-width:100%}
   .hero-actions{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-@media screen and (min-width:360px) and (max-width:599px){.plan .price small{display:block;margin-top:4px;line-height:1.2}.plan .price{white-space:normal}.plan .credits{letter-spacing:-.055em}}@media screen and (min-width:600px) and (max-width:899px){html{scroll-padding-top:115px}.plan .price small{display:block;margin-top:5px}}@media screen and (max-width:599px){.compact-table tr td{font-size:16px}.hero .date::before{flex:0 0 8px}}</style></head><body id="top"><a class="skip" href="#main">본문 바로가기</a><header class="top"><div class="wrap"><a class="brand" href="./">유쌤클래스 · AI 학습실</a><a class="back" href="./">← 실무 학습 가이드</a></div></header>
+@media screen and (min-width:360px) and (max-width:599px){.plan .price small{display:block;margin-top:4px;line-height:1.2}.plan .price{white-space:normal}.plan .credits{letter-spacing:-.055em}}@media screen and (min-width:600px) and (max-width:899px){html{scroll-padding-top:115px}.plan .price small{display:block;margin-top:5px}}@media screen and (max-width:599px){.compact-table tr td{font-size:16px}.hero .date::before{flex:0 0 8px}}
+/* Shared learning portal navigation */
+@media screen{
+:root{--navy:#0c3544;--blue:#0b665e;--teal:#087b68;--line:#d7e3e5;--bg:#f4f7f7}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.top{background:#0b2538}
+.top .wrap{gap:14px;min-height:76px}
+.brand{min-width:0;line-height:1.3}
+.portal-nav{display:flex;align-items:center;gap:7px;min-width:0}
+.portal-nav a{display:flex;align-items:center;justify-content:center;text-decoration:none;color:#e1f0ef;font-size:16px;font-weight:750;min-height:44px;padding:10px 13px;border-radius:9px;white-space:normal;text-align:center;line-height:1.35}
+.portal-nav a[aria-current="page"]{background:#c8ecdf;color:#0b4c43}
+.portal-nav a:hover:not([aria-current="page"]){background:#ffffff18}
+.hero{border-bottom:3px solid #d3b376}
+.section h2{color:#183d47}
+.nav a{min-height:44px}
+.card,.cost-card,.statbox{box-shadow:0 5px 19px #123a3210;border-color:#d3e0df}
+.section .intro{line-height:1.75}
+.toplink{min-width:54px;min-height:54px;display:inline-flex;align-items:center;justify-content:center;background:#0c4e4a;border:1px solid #ffffff99;border-radius:14px;right:max(13px,env(safe-area-inset-right));bottom:max(13px,env(safe-area-inset-bottom))}
+}
+@media screen and (min-width:1025px) and (max-width:1199px){.portal-nav a{font-size:15px;padding-inline:10px}}
+@media screen and (max-width:1024px){
+ .top .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding-block:8px}
+ .brand{min-height:44px}
+ .portal-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .portal-nav a{font-size:15px;padding:8px 6px;white-space:normal}
+}
+@media screen and (max-width:599px){
+ .top .wrap{gap:3px;padding-block:6px}
+ .brand{font-size:15px;min-height:40px}
+ .portal-nav a{font-size:13px;min-height:42px;line-height:1.35}
+ .section .intro,.note,.plan ul,.tablebox.tools td:nth-child(n),.compact-table tr td{font-size:17px;line-height:1.7}
+ .hero p{line-height:1.75}
+ .hero-actions .btn{font-size:15px}
+ .card,.cost-card{border-radius:15px}
+ .filter .control label,.calc .control label{font-size:15px}
+ .result .detail{font-size:16px}
+ .checklist label{font-size:17px}
+}
+@media screen and (max-width:359px){.portal-nav a{font-size:12px;padding:7px 4px}}
+
+</style></head><body id="top"><a class="skip" href="#main">본문 바로가기</a><header class="top"><div class="wrap"><a class="brand" href="./">유쌤클래스 · AI 학습실</a><nav class="portal-nav" aria-label="교육 사이트 메뉴"><a href="./#guidebook">기능·도구 안내</a><a href="./#practice">실습 프롬프트</a><a href="./credits.html" aria-current="page">크레딧·요금제</a></nav></div></header>
 <section class="hero"><div class="wrap"><div><div class="eyebrow">GENSPARK AI · 교육생용</div><h1>젠스파크 AI<br><span>크레딧 가이드</span></h1><p>무료와 유료의 차이를 알고, 크레딧이 필요한 작업과 절약할 수 있는 작업을 구분하세요.</p><div class="hero-actions"><a class="btn primary" href="#tools">도구별 비용 확인 ↓</a><a class="btn secondary" href="#calculator">크레딧 계산하기</a></div><div class="date">공식 자료 확인 기준: 2026년 12월 21일</div></div><aside aria-label="요금제별 기본 크레딧"><strong>기본 크레딧 제공량</strong><div class="hero-stat"><div><span class="name">Free</span><span class="desc">일일 제공 · 이월 불가</span></div><b>100<small>크레딧 / 일</small></b></div><div class="hero-stat"><div><span class="name">Plus</span><span class="desc">Standard 주간 할당량 포함</span></div><b>10,000<small>기본 크레딧 / 월</small></b></div><div class="hero-stat"><div><span class="name">Pro</span><span class="desc">Plus 대비 주간 할당량 10배</span></div><b>125,000<small>기본 크레딧 / 월</small></b></div></aside></div></section>
 <nav class="nav" aria-label="페이지 메뉴"><div class="wrap"><div class="nav-links"><a href="#plans">요금제</a><a href="#tools">도구별 비교</a><a href="#free">무료 사용 범위</a><a href="#quota">유료 혜택</a><a href="#calculator">계산기</a><a href="#tips">절약 방법</a><a href="#sources">공식 출처</a></div><div class="mobile-jump"><label for="sectionJump">페이지 이동</label><select id="sectionJump" aria-label="페이지 이동"><option value="#plans">요금제</option><option value="#tools">도구별 비교</option><option value="#free">무료 사용 범위</option><option value="#quota">유료 혜택</option><option value="#calculator">계산기</option><option value="#tips">절약 방법</option><option value="#sources">공식 출처</option></select></div></div></nav>
 <main id="main" class="wrap">
